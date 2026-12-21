@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="FitTakip" />
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23CCFF00'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%2309090B'%3EFT%3C/text%3E%3C/svg%3E" />
-  <title>FitTakip v25.0 — Sporcu Antrenman Takibi</title>
+  <title>FitTakip v25.3 — Sporcu Antrenman Takibi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -113,7 +113,7 @@
           <div class="w-8 h-8 rounded-xl bg-[#CCFF00] text-[#09090B] font-black text-xs flex items-center justify-center tracking-tighter shadow-sm">FT</div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-base font-extrabold tracking-tight">FitTakip</h1>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-[#CCFF00]/15 text-zinc-700 dark:text-[#CCFF00]">V25.0</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-[#CCFF00]/15 text-zinc-700 dark:text-[#CCFF00]">V25.3</span>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
@@ -300,6 +300,7 @@
           <div class="surface-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <input id="wkTitleInput" type="text" placeholder="Antrenman adı..." class="flex-1 min-w-0 bg-transparent text-lg font-black tracking-tight focus:outline-none" />
+              <a id="wkPlaylistLink" href="https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-[11px] font-extrabold shrink-0">▶ Liste</a>
               <button id="btnFinishWorkout" type="button" class="px-3.5 py-2 rounded-xl btn-volt text-xs font-extrabold shrink-0">Bitir</button>
             </div>
             <div class="flex items-center justify-between gap-1.5 text-xs pt-2 border-t border-black/5 dark:border-white/5 flex-wrap">
@@ -325,7 +326,7 @@
           <!-- Collapsible Program & Template Selector -->
           <div id="programDrawer" class="surface-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">4 Günlük Sabit Programım</p>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Sabit Programım (5 Gün)</p>
               <div class="flex items-center gap-1.5">
                 <button id="btnNewBlankWorkout" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg surface-elev text-zinc-600 dark:text-zinc-200">+ Boş Plan</button>
                 <button id="btnWkOffDay" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg surface-elev text-zinc-500 dark:text-zinc-300">Off Day</button>
@@ -347,6 +348,13 @@
               <button type="button" data-load-prog="cumartesi" class="p-3 rounded-2xl surface-elev text-left hover:border-[#CCFF00]/50 transition">
                 <p class="text-xs font-extrabold">Cumartesi GYM</p>
                 <p class="text-[10px] text-zinc-400 mt-0.5">8 hareket • Sırt/Kol/Rack Pull</p>
+              </button>
+              <button type="button" data-load-prog="playlist_ek" class="col-span-2 p-3 rounded-2xl surface-elev text-left hover:border-[#CCFF00]/50 transition flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold truncate">Playlist GYM (5. Gün)</p>
+                  <p class="text-[10px] text-zinc-400 mt-0.5 truncate">YouTube Oynatma Listesi • PLZBSFHNrVnEk</p>
+                </div>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#CCFF00]/15 text-zinc-800 dark:text-[#CCFF00] shrink-0">▶ Liste</span>
               </button>
             </div>
             <!-- Custom Saved Templates -->
@@ -1087,6 +1095,14 @@
             { group: 'Omuz', name: 'FACE PULL', video: 'https://www.youtube.com/watch?v=MGLyNfulwvE' },
             { group: 'Kol', name: 'Dumbbell Hammer Curl', weightMode: 'db', video: 'https://www.youtube.com/watch?v=naE7VtMCKLE' },
             { group: 'Kol', name: 'Incline Dumbell Curl', weightMode: 'db', video: 'https://www.youtube.com/watch?v=RtmR3WVYbf0' }
+          ]
+        },
+        playlist_ek: {
+          title: 'Playlist GYM (Ek Gün)',
+          sub: 'YouTube Playlist • PLZBSFHNrVnEk',
+          playlistUrl: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx',
+          exercises: [
+            { group: 'Karın', name: 'Playlist Seansı (Videoları Ekle)', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx' }
           ]
         }
       };
@@ -1924,7 +1940,7 @@
         }
 
         const wMl = (state.water[selectedDate] || []).reduce((a, b) => a + b, 0);
-        const wGoal = Number(state.profile.waterGoal) || 4000;
+        const wGoal = getRecommendedWaterMl() || Number(state.profile.waterGoal) || 4000;
         document.getElementById('homeWaterVal').textContent = (wMl / 1000).toFixed(1);
         document.getElementById('homeWaterGoal').textContent = (wGoal / 1000).toFixed(1);
 
@@ -1978,6 +1994,7 @@
         dw.isOffDay = false;
         dw.completed = false;
         dw.title = tpl.title;
+        if (tpl.playlistUrl) dw.playlistUrl = tpl.playlistUrl;
         dw.exercises = tpl.exercises.map(e => ({
           group: e.group, name: e.name, video: e.video, weightMode: e.weightMode || 'kg', supersetWithNext: false,
           sets: [
@@ -2042,6 +2059,10 @@
         activeWrap.classList.remove('hidden');
 
         document.getElementById('wkTitleInput').value = dw.title || '';
+        const plLink = document.getElementById('wkPlaylistLink');
+        if (plLink) {
+          plLink.classList.toggle('hidden', !dw.playlistUrl && dw.title !== 'Playlist GYM (Ek Gün)');
+        }
         updateWorkoutSummaryBar();
         if (!swRunning) { swSec = dw.durationSec || 0; updateStopwatchUI(); }
 
@@ -2653,23 +2674,36 @@
         updateIfTool();
         updateConvTool();
       }
+      function parseDec(val) {
+        if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+        const n = Number(String(val || '').replace(',', '.').trim());
+        return Number.isFinite(n) ? n : 0;
+      }
+
       function updateBmiTool() {
-        const h = Number(document.getElementById('toolBmiHeight').value) || 0;
-        const w = Number(document.getElementById('toolBmiWeight').value) || 0;
+        const h = parseDec(document.getElementById('toolBmiHeight').value);
+        const w = parseDec(document.getElementById('toolBmiWeight').value);
         const badge = document.getElementById('toolBmiBadge');
         const txt = document.getElementById('toolBmiIdealText');
         const ptr = document.getElementById('toolBmiPointer');
-        if (h > 100 && w > 25) {
+        if (h >= 100 && w >= 25) {
           const hm = h / 100;
           const bmi = w / (hm * hm);
           const minIdeal = Math.round(18.5 * hm * hm);
           const maxIdeal = Math.round(24.9 * hm * hm);
           const cat = bmi < 18.5 ? 'Zayıf' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Fazla Kilolu' : 'Obez';
           badge.textContent = `${bmi.toFixed(1)} • ${cat}`;
-          txt.textContent = `İdeal kilo aralığın: ${minIdeal} – ${maxIdeal} kg`;
+          txt.textContent = `İdeal kilo aralığın: ${minIdeal} – ${maxIdeal} kg (VKİ 18.5–24.9)`;
           ptr.classList.remove('hidden');
           const pct = Math.min(96, Math.max(4, ((bmi - 15) / 20) * 100));
           ptr.style.left = `${pct}%`;
+        } else if (h >= 100) {
+          const hm = h / 100;
+          const minIdeal = Math.round(18.5 * hm * hm);
+          const maxIdeal = Math.round(24.9 * hm * hm);
+          badge.textContent = '—';
+          txt.textContent = `İdeal kilo aralığın: ${minIdeal} – ${maxIdeal} kg (VKİ için kilo gir)`;
+          ptr.classList.add('hidden');
         } else {
           badge.textContent = '—';
           txt.textContent = 'Boy ve kilo girince ideal aralığın hesaplanır.';
@@ -2677,10 +2711,10 @@
         }
       }
       function updateWhtrTool() {
-        const h = Number(document.getElementById('toolBmiHeight').value) || 0;
-        const w = Number(document.getElementById('toolBmiWeight').value) || 0;
-        const waist = Number(document.getElementById('toolWaistInput').value) || 0;
-        const neck = Number(document.getElementById('toolNeckInput').value) || 0;
+        const h = parseDec(document.getElementById('toolBmiHeight').value);
+        const w = parseDec(document.getElementById('toolBmiWeight').value);
+        const waist = parseDec(document.getElementById('toolWaistInput').value);
+        const neck = parseDec(document.getElementById('toolNeckInput').value);
         const out = document.getElementById('toolWhtrResult');
         if (!waist || !h) {
           out.textContent = 'Bel çevresi girince WHtR (<0.50 hedef) ve yağ oranı tahmini çıkar.';
@@ -2985,12 +3019,21 @@
         setVideoIframe(vid);
         openModal('videoModal');
       }
+      function extractYouTubePlaylistId(url) {
+        if (!url) return '';
+        const m = String(url).trim().match(/[?&]list=([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : '';
+      }
       function setVideoIframe(url) {
         const id = extractYouTubeId(url);
+        const plId = extractYouTubePlaylistId(url);
         const ifr = document.getElementById('videoIframe');
         const emp = document.getElementById('videoEmptyMsg');
         if (id) {
           ifr.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`;
+          ifr.classList.remove('hidden'); emp.classList.add('hidden');
+        } else if (plId) {
+          ifr.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(plId)}&rel=0&playsinline=1`;
           ifr.classList.remove('hidden'); emp.classList.add('hidden');
         } else {
           ifr.src = ''; ifr.classList.add('hidden'); emp.classList.remove('hidden');
@@ -3124,7 +3167,7 @@
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
             closeVideoModal();
-            ['exPickerModal','exActionSheet','exHistoryModal','summaryModal'].forEach(closeModal);
+            ['exPickerModal','exActionSheet','exHistoryModal','sciInfoModal','summaryModal'].forEach(closeModal);
           }
         });
 
@@ -3169,7 +3212,7 @@
           inp.value = Math.min(250, Math.round(((Number(inp.value) || 75) + 0.1) * 10) / 10).toFixed(1);
         });
         document.getElementById('btnHomeWeightSave').addEventListener('click', () => {
-          const val = Number(document.getElementById('homeWeightInput').value);
+          const val = parseDec(document.getElementById('homeWeightInput').value);
           if (!val || val < 30 || val > 250) { showToast('Geçerli bir kilo gir (30-250)'); return; }
           const existing = state.weightLogs.find(x => x.date === selectedDate) || {};
           state.weightLogs = state.weightLogs.filter(x => x.date !== selectedDate);
@@ -3412,7 +3455,7 @@
         document.getElementById('btnSaveVideoUrl').addEventListener('click', () => {
           if (!activeVideoEx) return;
           const url = document.getElementById('videoUrlInput').value.trim();
-          if (!extractYouTubeId(url)) { showToast('Geçerli bir YouTube linki gir'); return; }
+          if (!extractYouTubeId(url) && !extractYouTubePlaylistId(url)) { showToast('Geçerli bir YouTube linki gir'); return; }
           state.exerciseVideos[activeVideoEx] = url;
           saveState(); setVideoIframe(url); renderWorkout(); showToast('Video kaydedildi');
         });
@@ -3503,7 +3546,12 @@
         document.getElementById('toolNeckInput').addEventListener('input', updateWhtrTool);
 
         // Tools Listeners
-        document.getElementById('toolBmiHeight').addEventListener('input', updateBmiTool);
+        ['toolBmiHeight','toolBmiWeight','toolWaistInput','toolNeckInput','plateTargetInput','convGramInput'].forEach(id => {
+          document.getElementById(id).addEventListener('focus', e => {
+            try { e.target.select(); } catch (err) {}
+          });
+        });
+        document.getElementById('toolBmiHeight').addEventListener('input', () => { updateBmiTool(); updateWhtrTool(); });
         document.getElementById('toolBmiWeight').addEventListener('input', updateBmiTool);
         document.getElementById('plateTargetInput').addEventListener('input', updatePlateTool);
         document.getElementById('plateBarSelect').addEventListener('change', updatePlateTool);
@@ -3519,7 +3567,7 @@
         // Profile Listeners
         document.querySelectorAll('.prof-sub-btn').forEach(b => b.addEventListener('click', e => { activeProfSub = e.currentTarget.dataset.profSub; renderProfile(); }));
         document.getElementById('btnProfSaveWeight').addEventListener('click', () => {
-          const w = Number(document.getElementById('profWeightInput').value);
+          const w = parseDec(document.getElementById('profWeightInput').value);
           if (!w || w < 30 || w > 250) { showToast('Geçerli bir kilo gir (30-250)'); return; }
           const waist = Number(document.getElementById('profWaistInput').value) || '';
           const chest = Number(document.getElementById('profChestInput').value) || '';
