@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="FitTakip" />
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23CCFF00'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%2309090B'%3EFT%3C/text%3E%3C/svg%3E" />
-  <title>FitTakip v25.3 — Sporcu Antrenman Takibi</title>
+  <title>FitTakip v25.4 — Sporcu Antrenman Takibi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -113,7 +113,7 @@
           <div class="w-8 h-8 rounded-xl bg-[#CCFF00] text-[#09090B] font-black text-xs flex items-center justify-center tracking-tighter shadow-sm">FT</div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-base font-extrabold tracking-tight">FitTakip</h1>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-[#CCFF00]/15 text-zinc-700 dark:text-[#CCFF00]">V25.3</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-[#CCFF00]/15 text-zinc-700 dark:text-[#CCFF00]">V25.4</span>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
@@ -300,7 +300,7 @@
           <div class="surface-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <input id="wkTitleInput" type="text" placeholder="Antrenman adı..." class="flex-1 min-w-0 bg-transparent text-lg font-black tracking-tight focus:outline-none" />
-              <a id="wkPlaylistLink" href="https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-[11px] font-extrabold shrink-0">▶ Liste</a>
+              <a id="wkPlaylistLink" href="https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-[11px] font-extrabold shrink-0">▶ Liste</a>
               <button id="btnFinishWorkout" type="button" class="px-3.5 py-2 rounded-xl btn-volt text-xs font-extrabold shrink-0">Bitir</button>
             </div>
             <div class="flex items-center justify-between gap-1.5 text-xs pt-2 border-t border-black/5 dark:border-white/5 flex-wrap">
@@ -351,8 +351,8 @@
               </button>
               <button type="button" data-load-prog="playlist_ek" class="col-span-2 p-3 rounded-2xl surface-elev text-left hover:border-[#CCFF00]/50 transition flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <p class="text-xs font-extrabold truncate">Playlist GYM (5. Gün)</p>
-                  <p class="text-[10px] text-zinc-400 mt-0.5 truncate">YouTube Oynatma Listesi • PLZBSFHNrVnEk</p>
+                  <p class="text-xs font-extrabold truncate">Bacak GYM (5. Gün)</p>
+                  <p class="text-[10px] text-zinc-400 mt-0.5 truncate">6 hareket • Ön/Arka Bacak, Kalça, Kalf</p>
                 </div>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#CCFF00]/15 text-zinc-800 dark:text-[#CCFF00] shrink-0">▶ Liste</span>
               </button>
@@ -1098,11 +1098,16 @@
           ]
         },
         playlist_ek: {
-          title: 'Playlist GYM (Ek Gün)',
-          sub: 'YouTube Playlist • PLZBSFHNrVnEk',
-          playlistUrl: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx',
+          title: 'Bacak GYM',
+          sub: '6 hareket • Ön/Arka Bacak, Kalça, Kalf',
+          playlistUrl: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO',
           exercises: [
-            { group: 'Karın', name: 'Playlist Seansı (Videoları Ekle)', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=KSf03VakGD7D8nTx' }
+            { group: 'Bacak', name: 'Leg Press', setCount: 4, restSec: 120, note: 'Ön Bacak & Bileşik • 4×10-12 • Dizleri tam kilitleme, beli sabit tut', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' },
+            { group: 'Bacak', name: 'Hack Squat', setCount: 3, restSec: 120, note: 'Ön Bacak & Kalça • 3×10-12 • Kontrollü derin iniş, topuktan itiş', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' },
+            { group: 'Bacak', name: 'Leg Extension', setCount: 3, restSec: 90, note: 'Ön Bacak (İzole) • 3×12-15 • Tepede 1 sn sıkıştır, 2-3 sn\'de indir', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' },
+            { group: 'Bacak', name: 'Seated Leg Curl', setCount: 4, restSec: 90, note: 'Arka Bacak • 4×10-12 • Diz üstü pedi sıkı kilitle, 1 sn bekle', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' },
+            { group: 'Bacak', name: 'Hip Thrust Makinesi', setCount: 3, restSec: 120, note: 'Kalça • 3×10-12 • Çene göğse yakın, tepede kalçayı sık', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' },
+            { group: 'Bacak', name: 'Calf Raise', setCount: 4, restSec: 60, note: 'Kalf • 4×12-15 • En altta 2 sn esnet, tepede bekle', video: 'https://youtube.com/playlist?list=PLZBSFHNrVnEk&si=OduWY-C_0ZWZvCoO' }
           ]
         }
       };
@@ -1995,14 +2000,16 @@
         dw.completed = false;
         dw.title = tpl.title;
         if (tpl.playlistUrl) dw.playlistUrl = tpl.playlistUrl;
-        dw.exercises = tpl.exercises.map(e => ({
-          group: e.group, name: e.name, video: e.video, weightMode: e.weightMode || 'kg', supersetWithNext: false,
-          sets: [
-            { weight: '', reps: '', type: 'N', rir: '', done: false, isPR: false },
-            { weight: '', reps: '', type: 'N', rir: '', done: false, isPR: false },
-            { weight: '', reps: '', type: 'N', rir: '', done: false, isPR: false }
-          ]
-        }));
+        else delete dw.playlistUrl;
+        dw.exercises = tpl.exercises.map(e => {
+          if (e.restSec && !state.exerciseRestSecs[e.name]) state.exerciseRestSecs[e.name] = e.restSec;
+          if (e.note && !state.exerciseNotes[e.name]) state.exerciseNotes[e.name] = e.note;
+          const cnt = e.setCount || 3;
+          return {
+            group: e.group, name: e.name, video: e.video, weightMode: e.weightMode || 'kg', supersetWithNext: false,
+            sets: Array.from({ length: cnt }, () => ({ weight: '', reps: '', type: 'N', rir: '', done: false, isPR: false }))
+          };
+        });
         programDrawerOpen = false;
         saveState();
         renderAll();
@@ -2061,7 +2068,8 @@
         document.getElementById('wkTitleInput').value = dw.title || '';
         const plLink = document.getElementById('wkPlaylistLink');
         if (plLink) {
-          plLink.classList.toggle('hidden', !dw.playlistUrl && dw.title !== 'Playlist GYM (Ek Gün)');
+          if (dw.playlistUrl) plLink.href = dw.playlistUrl;
+          plLink.classList.toggle('hidden', !dw.playlistUrl && dw.title !== 'Bacak GYM');
         }
         updateWorkoutSummaryBar();
         if (!swRunning) { swSec = dw.durationSec || 0; updateStopwatchUI(); }
